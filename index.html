@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وزارة الموارد المائية والري | كل نقطة حياة.. احمِها لتدوم</title>
+
+  <!-- Google Fonts: Cairo & Tajawal for crisp Arabic & English editorial legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME SYSTEM (Light & Dark Mode via CSS Variables)
+       ========================================================================== */
+    :root {
+      /* Surface & Canvas Tokens (Light Mode - Pure White & Crisp Aqua) */
+      --bg-canvas: #ffffff;
+      --bg-surface: #f4f9fc;
+      --bg-surface-elevated: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-hero-mesh: radial-gradient(circle at 18% 22%, rgba(0, 149, 218, 0.14) 0%, transparent 45%),
+                      radial-gradient(circle at 82% 75%, rgba(16, 152, 118, 0.12) 0%, transparent 50%),
+                      linear-gradient(180deg, #f3faff 0%, #ffffff 100%);
+
+      /* Typography Tokens */
+      --text-primary: #0a2239;
+      --text-secondary: #37536d;
+      --text-muted: #5d7790;
+      --text-inverse: #ffffff;
+
+      /* Brand & Campaign Accent Tokens */
+      --brand-primary: #0077b6;
+      --brand-primary-hover: #005f92;
+      --brand-secondary: #00a896;
+      --brand-gold: #c69214;
+      --brand-soft: rgba(0, 119, 182, 0.10);
+      --brand-border: rgba(0, 119, 182, 0.18);
+
+      /* Borders, Shadows & Realistic 3D Depth */
+      --border-subtle: rgba(10, 34, 57, 0.09);
+      --shadow-card: 0 14px 34px -10px rgba(7, 45, 78, 0.10), 0 4px 12px -2px rgba(7, 45, 78, 0.05);
+      --shadow-float: 0 28px 60px -14px rgba(0, 119, 182, 0.25);
+      --caustic-glow: rgba(0, 180, 216, 0.22);
+      --droplet-specular: rgba(255, 255, 255, 0.92);
+    }
+
+    html[data-theme="dark"] {
+      /* Surface & Canvas Tokens (Dark Mode - Deep Abyssal Navy & Luminous Teal) */
+      --bg-canvas: #061320;
+      --bg-surface: #0b1e30;
+      --bg-surface-elevated: #10283f;
+      --bg-glass: rgba(11, 30, 48, 0.80);
+      --bg-hero-mesh: radial-gradient(circle at 18% 22%, rgba(0, 180, 216, 0.18) 0%, transparent 48%),
+                      radial-gradient(circle at 82% 75%, rgba(0, 168, 150, 0.15) 0%, transparent 52%),
+                      linear-gradient(180deg, #08192a 0%, #061320 100%);
+
+      /* Typography Tokens */
+      --text-primary: #eef7ff;
+      --text-secondary: #b7d0e6;
+      --text-muted: #82a3c0;
+      --text-inverse: #061320;
+
+      /* Brand & Campaign Accent Tokens */
+      --brand-primary: #38bdf8;
+      --brand-primary-hover: #7dd3fc;
+      --brand-secondary: #2dd4bf;
+      --brand-gold: #f59e0b;
+      --brand-soft: rgba(56, 189, 248, 0.14);
+      --brand-border: rgba(56, 189, 248, 0.26);
+
+      /* Borders, Shadows & Realistic 3D Depth */
+      --border-subtle: rgba(238, 247, 255, 0.10);
+      --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.55), 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+      --shadow-float: 0 28px 65px -14px rgba(0, 180, 216, 0.28);
+      --caustic-glow: rgba(56, 189, 248, 0.28);
+      --droplet-specular: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ==========================================================================
+       2. BASE & LOGICAL LAYOUT STYLES (RTL/LTR Seamless Adaptation)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      margin: 0;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Logical Helpers */
+    .text-start { text-align: start; }
+    .text-end { text-align: end; }
+
+    /* Surface & Card Utilities */
+    .campaign-header {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .hero-backdrop {
+      background: var(--bg-hero-mesh);
+    }
+
+    .surface-section {
+      background-color: var(--bg-surface);
+    }
+
+    .glass-card {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      border-radius: 1.5rem;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-border);
+      box-shadow: var(--shadow-float);
+    }
+
+    /* Typography Hierarchy */
+    .heading-primary {
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .text-body {
+      color: var(--text-secondary);
+    }
+
+    .text-caption {
+      color: var(--text-muted);
+    }
+
+    .brand-badge {
+      background-color: var(--brand-soft);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-border);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+      color: var(--text-inverse);
+      box-shadow: 0 10px 24px -6px var(--caustic-glow);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand-primary);
+      background-color: var(--brand-soft);
+    }
+
+    /* ==========================================================================
+       3. REALISTIC AD DESIGNER VISUALS (Caustics, 3D Water Droplet & Refraction)
+       ========================================================================== */
+    .studio-stage {
+      position: relative;
+      border-radius: 2rem;
+      background: linear-gradient(145deg, var(--bg-surface-elevated), var(--bg-surface));
+      border: 1px solid var(--brand-border);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    /* Animated Caustic Light Waves (Blender Cycles Caustics Inspiration) */
+    .caustic-layer {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse at 30% 30%, var(--caustic-glow) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 65%, rgba(0, 168, 150, 0.20) 0%, transparent 50%);
+      filter: blur(22px);
+      animation: causticShift 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes causticShift {
+      0% { transform: scale(1) translate(0, 0) rotate(0deg); }
+      100% { transform: scale(1.08) translate(3%, -2%) rotate(4deg); }
+    }
+
+    /* Floating Water Droplet Animation */
+    .droplet-float {
+      animation: dropletHover 5.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes dropletHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Ripple Rings on Water Surface */
+    .water-ripple {
+      transform-origin: 200px 295px;
+      animation: ripplePulse 4s ease-out infinite;
+    }
+    .water-ripple-delay {
+      transform-origin: 200px 295px;
+      animation: ripplePulse 4s ease-out 2s infinite;
+    }
+
+    @keyframes ripplePulse {
+      0% { transform: scale(0.75); opacity: 0.75; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* Interactive Tab & Step Active States */
+    .tab-pill {
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.25s ease;
+    }
+
+    .tab-pill[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+      color: var(--text-inverse);
+      border-color: transparent;
+      box-shadow: 0 8px 20px -6px var(--caustic-glow);
+    }
+
+    /* Custom Checkbox Toggle for Water Calculator */
+    .habit-card {
+      background-color: var(--bg-surface-elevated);
+      border: 1.5px solid var(--border-subtle);
+      transition: all 0.25s ease;
+    }
+
+    .habit-card.active {
+      border-color: var(--brand-primary);
+      background-color: var(--brand-soft);
+    }
+
+    /* Pipeline Connector Line (Logical Direction Aware) */
+    .pipeline-step {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .pipeline-step.active-step {
+      border-color: var(--brand-primary);
+      background-color: var(--brand-soft);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- ========================================================================
+       HEADER & ACCESSIBLE NAVIGATION (Language RTL/LTR + Light/Dark Controls)
+       ======================================================================== -->
+  <header class="campaign-header sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- Official Ministry Emblem & Campaign Identity -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-md shrink-0"
+               style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));">
+            <!-- Crisp Illustrator-style Vector Emblem: Nile Wave + Water Drop + Wheat Leaf -->
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 4C18 4 8 15.2 8 22.2C8 27.7 12.5 32 18 32C23.5 32 28 27.7 28 22.2C28 15.2 18 4 18 4Z"
+                    fill="var(--text-inverse)" fill-opacity="0.92"/>
+              <path d="M10.5 23.5C13.5 21.5 16.5 25.5 19.5 23.5C22.5 21.5 24.5 23.5 25.5 24.2"
+                    stroke="var(--brand-primary)" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="15" cy="14" r="1.8" fill="var(--brand-secondary)"/>
+            </svg>
+          </div>
+          <div class="text-start">
+            <span class="block text-xs sm:text-sm font-bold tracking-wide" style="color: var(--brand-primary);" data-i18n="ministry_name">
+              وزارة الموارد المائية والري
+            </span>
+            <span class="block text-sm sm:text-base font-extrabold heading-primary leading-tight" data-i18n="campaign_short">
+              حملة «كل نقطة حياة»
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Primary Navigation -->
+        <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-sm font-bold">
+          <a href="#conservation" class="text-body hover:opacity-80 transition py-2" data-i18n="nav_conservation">ترشيد الاستهلاك</a>
+          <a href="#sources" class="text-body hover:opacity-80 transition py-2" data-i18n="nav_sources">مصادر المياه</a>
+          <a href="#treatment" class="text-body hover:opacity-80 transition py-2" data-i18n="nav_treatment">معالجة المياه</a>
+          <a href="#art-direction" class="text-body hover:opacity-80 transition py-2" data-i18n="nav_specs">ملصق الحملة</a>
+        </nav>
+
+        <!-- Accessible Theme & Language Switchers -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Toggle (AR / EN) -->
+          <button id="langToggle"
+                  type="button"
+                  aria-label="Switch Language"
+                  class="btn-outline px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" style="color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="langLabel">English</span>
+          </button>
+
+          <!-- Theme Toggle (Light / Dark) -->
+          <button id="themeToggle"
+                  type="button"
+                  aria-label="Toggle Light and Dark Mode"
+                  class="btn-outline p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer">
+            <!-- Sun Icon (shown in Dark mode to switch to Light) -->
+            <svg id="iconSun" class="w-4 h-4 hidden" style="color: var(--brand-gold);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <!-- Moon Icon (shown in Light mode to switch to Dark) -->
+            <svg id="iconMoon" class="w-4 h-4" style="color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="themeLabel" class="hidden sm:inline" data-i18n="theme_dark">الوضع الليلي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Sub-Navigation -->
+      <nav aria-label="Mobile Navigation" class="flex lg:hidden items-center justify-between gap-2 pb-3 overflow-x-auto text-xs font-bold">
+        <a href="#conservation" class="brand-badge px-3 py-1.5 rounded-lg whitespace-nowrap" data-i18n="nav_conservation">ترشيد الاستهلاك</a>
+        <a href="#sources" class="brand-badge px-3 py-1.5 rounded-lg whitespace-nowrap" data-i18n="nav_sources">مصادر المياه</a>
+        <a href="#treatment" class="brand-badge px-3 py-1.5 rounded-lg whitespace-nowrap" data-i18n="nav_treatment">معالجة المياه</a>
+        <a href="#pledge" class="brand-badge px-3 py-1.5 rounded-lg whitespace-nowrap" data-i18n="nav_pledge">تعهد الحملة</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CAMPAIGN CONTENT
+       ======================================================================== -->
+  <main id="top">
+
+    <!-- ======================================================================
+         SECTION 1: HERO CAMPAIGN BANNER & 3D PHOTOREALISTIC DROPLET CENTERPIECE
+         ====================================================================== -->
+    <section class="hero-backdrop pt-10 pb-16 sm:pt-16 sm:pb-24 border-b" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Editorial Campaign Copy (7 Columns) -->
+          <div class="lg:col-span-7 text-start space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full brand-badge text-xs sm:text-sm font-extrabold">
+              <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background-color: var(--brand-secondary);"></span>
+              <span data-i18n="hero_kicker">الحملة القومية للتوعية المائية — جمهورية مصر العربية</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black heading-primary leading-[1.18]" data-i18n="hero_title">
+              كل نقطة حياة.. احمِها لتدوم
+            </h1>
+
+            <p class="text-base sm:text-xl text-body leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+              مبادرة وطنية من وزارة الموارد المائية والري لتعزيز ثقافة ترشيد الاستهلاك، واستكشاف تنوع مصادرنا المائية، والتعرف على أحدث تقنيات معالجة المياه وإعادة استخدامها لبناء مستقبل مائي مستدام للأجيال القادمة.
+            </p>
+
+            <!-- Primary & Secondary Campaign CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#conservation" class="btn-primary px-7 py-4 rounded-2xl text-sm sm:text-base font-extrabold inline-flex items-center gap-2.5">
+                <span data-i18n="cta_calculator">احسب توفيرك اليومي للمياه</span>
+                <svg class="w-5 h-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#sources" class="btn-outline px-7 py-4 rounded-2xl text-sm sm:text-base font-extrabold" data-i18n="cta_explore">
+                استكشف مصادر المياه
+              </a>
+            </div>
+
+            <!-- Key National Water Facts Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t" style="border-color: var(--border-subtle);">
+              <div>
+                <p class="text-2xl sm:text-3xl font-black" style="color: var(--brand-primary);">55.5</p>
+                <p class="text-xs sm:text-sm text-caption font-semibold" data-i18n="stat_nile">مليار م³ حصة نهر النيل سنوياً</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-black" style="color: var(--brand-secondary);">+20%</p>
+                <p class="text-xs sm:text-sm text-caption font-semibold" data-i18n="stat_reuse">توسع في إعادة معالجة المياه</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-black" style="color: var(--brand-gold);">35%</p>
+                <p class="text-xs sm:text-sm text-caption font-semibold" data-i18n="stat_saving">توفير بالري الحديث والترشيد</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic Ad Centerpiece: Blender-Style Crystal Water Droplet & Nile Basin Render (5 Columns) -->
+          <div class="lg:col-span-5">
+            <div class="studio-stage p-5 sm:p-7">
+              <div class="caustic-layer"></div>
+
+              <!-- Top Studio Tag -->
+              <div class="relative z-10 flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full brand-badge" data-i18n="render_badge">
+                  رؤية الحملة البصرية • 2026
+                </span>
+                <span class="text-xs font-bold text-caption" data-i18n="render_tag">
+                  نهر النيل والحقول المستدامة
+                </span>
+              </div>
+
+              <!-- Layered Photorealistic SVG Scene (Refraction, Specular Highlights, Caustics, Nile Terraces) -->
+              <div class="relative z-10 flex justify-center items-center my-2">
+                <svg viewBox="0 0 400 360" class="w-full max-w-md h-auto drop-shadow-2xl" role="img" aria-label="Crystal clear water droplet over Nile valley">
+                  <defs>
+                    <!-- Glass & Water Refraction Gradients -->
+                    <radialGradient id="dropletBody" cx="35%" cy="28%" r="70%">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                      <stop offset="22%" stop-color="#7dd3fc" stop-opacity="0.72"/>
+                      <stop offset="68%" stop-color="#0284c7" stop-opacity="0.88"/>
+                      <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.96"/>
+                    </radialGradient>
+
+                    <linearGradient id="innerCaustic" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.75"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+                    </linearGradient>
+
+                    <linearGradient id="nileField" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#10b981"/>
+                      <stop offset="100%" stop-color="#047857"/>
+                    </linearGradient>
+
+                    <linearGradient id="nileRiver" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#38bdf8"/>
+                      <stop offset="50%" stop-color="#0284c7"/>
+                      <stop offset="100%" stop-color="#0369a1"/>
+                    </linearGradient>
+
+                    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="8" result="blur"/>
+                      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                    </filter>
+                  </defs>
+
+                  <!-- Ambient Studio Caustic Halo -->
+                  <ellipse cx="200" cy="298" rx="145" ry="34" fill="url(#innerCaustic)" opacity="0.55"/>
+
+                  <!-- Concentric Water Ripples -->
+                  <ellipse class="water-ripple" cx="200" cy="295" rx="95" ry="20" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                  <ellipse class="water-ripple-delay" cx="200" cy="295" rx="125" ry="26" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
+
+                  <!-- Main Floating 3D Water Droplet -->
+                  <g class="droplet-float">
+                    <!-- Outer Droplet Silhouette -->
+                    <path d="M200 32 C200 32 104 144 104 208 C104 261 147 302 200 302 C253 302 296 261 296 208 C296 144 200 32 200 32 Z"
+                          fill="url(#dropletBody)" stroke="#bae6fd" stroke-width="1.5"/>
+
+                    <!-- Internal Nile Valley & Agricultural Micro-World inside the Droplet -->
+                    <clipPath id="dropletClip">
+                      <path d="M200 38 C200 38 110 146 110 208 C110 258 150 296 200 296 C250 296 290 258 290 208 C290 146 200 38 200 38 Z"/>
+                    </clipPath>
+
+                    <g clip-path="url(#dropletClip)">
+                      <!-- Green Fertile Nile Banks -->
+                      <path d="M95 225 Q155 198 205 220 T305 215 L305 310 L95 310 Z" fill="url(#nileField)" opacity="0.88"/>
+                      <!-- Winding Nile Stream -->
+                      <path d="M188 188 C172 212 224 235 196 268 C182 284 206 298 214 305 L242 305 C235 285 214 275 226 254 C242 226 196 208 202 188 Z"
+                            fill="url(#nileRiver)"/>
+                      <!-- Bottom Internal Caustic Refraction Bounce -->
+                      <ellipse cx="200" cy="284" rx="58" ry="14" fill="#a5f3fc" opacity="0.65" filter="url(#softGlow)"/>
+                    </g>
+
+                    <!-- Primary Studio Softbox Specular Reflection -->
+                    <ellipse cx="164" cy="146" rx="18" ry="38" transform="rotate(-24 164 146)"
+                             fill="#ffffff" opacity="0.72"/>
+                    <circle cx="150" cy="192" r="7" fill="#ffffff" opacity="0.82"/>
+
+                    <!-- Rim Light Edge Highlight -->
+                    <path d="M248 128 C272 162 282 195 274 232"
+                          fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+                  </g>
+
+                  <!-- Floating Micro-Droplets -->
+                  <circle cx="96" cy="158" r="7" fill="url(#dropletBody)" class="droplet-float"/>
+                  <circle cx="306" cy="142" r="9" fill="url(#dropletBody)" class="droplet-float"/>
+                  <circle cx="292" cy="245" r="5" fill="url(#dropletBody)"/>
+                </svg>
+              </div>
+
+              <!-- Campaign Overlay Caption Inside Render Card -->
+              <div class="relative z-10 p-4 rounded-2xl border flex items-center justify-between gap-3"
+                   style="background-color: var(--bg-glass); border-color: var(--border-subtle);">
+                <div class="text-start">
+                  <p class="text-xs font-bold" style="color: var(--brand-secondary);" data-i18n="render_caption_title">
+                    رسالة الحملة الرئيسية
+                  </p>
+                  <p class="text-sm font-extrabold heading-primary" data-i18n="render_caption_body">
+                    ترشيد اليوم.. هو أمان الغد لكل بيت وأرض زراعية
+                  </p>
+                </div>
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-black text-sm"
+                      style="background-color: var(--brand-soft); color: var(--brand-primary);">
+                  100%
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: WATER CONSERVATION & INTERACTIVE DAILY SAVINGS CALCULATOR
+         ====================================================================== -->
+    <section id="conservation" class="py-16 sm:py-24 surface-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="max-w-3xl text-start mb-12 space-y-3">
+          <span class="inline-block px-3.5 py-1.5 rounded-full brand-badge text-xs font-extrabold" data-i18n="cons_kicker">
+            المحور الأول • ثقافة الترشيد
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black heading-primary" data-i18n="cons_title">
+            ترشيد الاستهلاك: خطوات بسيطة تصنع فارقاً وطنياً
+          </h2>
+          <p class="text-base sm:text-lg text-body leading-relaxed" data-i18n="cons_desc">
+            يبدأ الحفاظ على الأمن المائي من سلوكنا اليومي في المنزل والحقل والشارع. جرّب الحاسبة التفاعلية أدناه لاكتشاف كمية المياه التي يمكنك توفيرها يومياً وسنوياً.
+          </p>
+        </div>
+
+        <!-- 3 Pillar Cards (Home, Agriculture, Public Awareness) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <!-- Card 1: Home -->
+        <!-- 3 Pillar Cards (Home, Agriculture, Industry & Community) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <!-- Card 1: Home -->
+          <article class="glass-card p-6 sm:p-7 text-start space-y-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background-color: var(--brand-soft); color: var(--brand-primary);">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold heading-primary" data-i18n="cons_home_title">في المنزل</h3>
+            <p class="text-sm text-body leading-relaxed" data-i18n="cons_home_desc">
+              تركيب القطع الموفرة للمياه على الصنابير، وإصلاح أي تسريب فوري، وغلق الصنبور أثناء غسل الأسنان أو الوضوء يوفر آلاف اللترات شهرياً.
+            </p>
+            <div class="pt-2 text-xs font-extrabold" style="color: var(--brand-secondary);" data-i18n="cons_home_stat">
+              توفير يصل إلى 40% من الاستهلاك المنزلي
+            </div>
+          </article>
+
+          <!-- Card 2: Agriculture -->
+          <article class="glass-card p-6 sm:p-7 text-start space-y-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background-color: var(--brand-soft); color: var(--brand-secondary);">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22V12M12 12C12 7 7 4 3 4c0 5 3 8 9 8zm0 0c0-5 5-8 9-8 0 5-3 8-9 8z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold heading-primary" data-i18n="cons_agri_title">في الزراعة والري</h3>
+            <p class="text-sm text-body leading-relaxed" data-i18n="cons_agri_desc">
+              التحول من الري بالغمر إلى نظم الري الحديث (التنقيط والرش) وتطهير المساقي وتبطين الترع يرفع كفاءة النقل ويزيد إنتاجية الفدان.
+            </p>
+            <div class="pt-2 text-xs font-extrabold" style="color: var(--brand-secondary);" data-i18n="cons_agri_stat">
+              كفاءة ري تتجاوز 85% بالري الحديث
+            </div>
+          </article>
+
+          <!-- Card 3: Industry & Public -->
+          <article class="glass-card p-6 sm:p-7 text-start space-y-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background-color: var(--brand-soft); color: var(--brand-gold);">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M2 20h20M4 20V10l6 3V10l6 3V6l4 2v12"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold heading-primary" data-i18n="cons_pub_title">في الصناعة والمجتمع</h3>
+            <p class="text-sm text-body leading-relaxed" data-i18n="cons_pub_desc">
+              تطبيق دوائر التبريد المغلقة في المصانع، ومنع إلقاء المخلفات في المجاري المائية، واستخدام الدلو بدلاً من الخرطوم يحمي جودة المياه ويمنع الهدر.
+            </p>
+            <div class="pt-2 text-xs font-extrabold" style="color: var(--brand-secondary);" data-i18n="cons_pub_stat">
+              تدوير حتى 70% من المياه الصناعية
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Daily Water Savings Calculator -->
+        <div class="glass-card p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Left/Start: Selectable Daily Habits (7 Columns) -->
+            <div class="lg:col-span-7 text-start space-y-5">
+              <div>
+                <h3 class="text-2xl font-black heading-primary" data-i18n="calc_title">
+                  حاسبة التوفير المائي التفاعلية
+                </h3>
+                <p class="text-sm text-body mt-1" data-i18n="calc_subtitle">
+                  اختر العادات الإيجابية التي تطبقها أو ستبدأ بتطبيقها اليوم:
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="habitsContainer">
+                <!-- Habit 1 -->
+                <button type="button" data-liters="45" class="habit-card active p-4 rounded-2xl text-start flex items-start gap-3.5 cursor-pointer">
+                  <span class="habit-check w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-black"
+                        style="background-color: var(--brand-primary); color: var(--text-inverse);">✓</span>
+                  <div>
+                    <span class="block text-sm font-extrabold heading-primary" data-i18n="habit_1_title">إصلاح صنبور متسرب</span>
+                    <span class="block text-xs text-caption mt-0.5" data-i18n="habit_1_desc">يوفر 45 لتراً يومياً</span>
+                  </div>
+                </button>
+
+                <!-- Habit 2 -->
+                <button type="button" data-liters="30" class="habit-card active p-4 rounded-2xl text-start flex items-start gap-3.5 cursor-pointer">
+                  <span class="habit-check w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-black"
+                        style="background-color: var(--brand-primary); color: var(--text-inverse);">✓</span>
+                  <div>
+                    <span class="block text-sm font-extrabold heading-primary" data-i18n="habit_2_title">غلق الصنبور أثناء التنظيف</span>
+                    <span class="block text-xs text-caption mt-0.5" data-i18n="habit_2_desc">يوفر 30 لتراً يومياً</span>
+                  </div>
+                </button>
+
+                <!-- Habit 3 -->
+                <button type="button" data-liters="60" class="habit-card p-4 rounded-2xl text-start flex items-start gap-3.5 cursor-pointer">
+                  <span class="habit-check w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-black border"
+                        style="border-color: var(--border-subtle); color: transparent;">✓</span>
+                  <div>
+                    <span class="block text-sm font-extrabold heading-primary" data-i18n="habit_3_title">تقليل مدة الاستحمام دقيقتين</span>
+                    <span class="block text-xs text-caption mt-0.5" data-i18n="habit_3_desc">يوفر 60 لتراً يومياً</span>
+                  </div>
+                </button>
+
+                <!-- Habit 4 -->
+                <button type="button" data-liters="120" class="habit-card p-4 rounded-2xl text-start flex items-start gap-3.5 cursor-pointer">
+                  <span class="habit-check w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-black border"
+                        style="border-color: var(--border-subtle); color: transparent;">✓</span>
+                  <div>
+                    <span class="block text-sm font-extrabold heading-primary" data-i18n="habit_4_title">استخدام الدلو بدل الخرطوم</span>
+                    <span class="block text-xs text-caption mt-0.5" data-i18n="habit_4_desc">يوفر 120 لتراً في المرة</span>
+                  </div>
+                </button>
+
+                <!-- Habit 5 -->
+                <button type="button" data-liters="35" class="habit-card p-4 rounded-2xl text-start flex items-start gap-3.5 cursor-pointer">
+                  <span class="habit-check w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-black border"
+                        style="border-color: var(--border-subtle); color: transparent;">✓</span>
+                  <div>
+                    <span class="block text-sm font-extrabold heading-primary" data-i18n="habit_5_title">تركيب مهوّي (Aerators) للصنبور</span>
+                    <span class="block text-xs text-caption mt-0.5" data-i18n="habit_5_desc">يوفر 35 لتراً يومياً</span>
+                  </div>
+                </button>
+
+                <!-- Habit 6 -->
+                <button type="button" data-liters="250" class="habit-card p-4 rounded-2xl text-start flex items-start gap-3.5 cursor-pointer">
+                  <span class="habit-check w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-black border"
+                        style="border-color: var(--border-subtle); color: transparent;">✓</span>
+                  <div>
+                    <span class="block text-sm font-extrabold heading-primary" data-i18n="habit_6_title">الري بالتنقيط للحدائق والمزارع</span>
+                    <span class="block text-xs text-caption mt-0.5" data-i18n="habit_6_desc">يوفر 250 لتراً يومياً</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right/End: Live Savings Readout Panel (5 Columns) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl p-6 sm:p-8 text-center space-y-5 border"
+                   style="background: var(--bg-hero-mesh); border-color: var(--brand-border);">
+                <span class="inline-block px-3 py-1 rounded-full brand-badge text-xs font-extrabold" data-i18n="calc_result_badge">
+                  إجمالي مساهمتك في الحفاظ على المياه
+                </span>
+
+                <div class="grid grid-cols-2 gap-4 py-2">
+                  <div class="p-4 rounded-2xl" style="background-color: var(--bg-surface-elevated);">
+                    <span id="dailyLiters" class="block text-3xl sm:text-4xl font-black" style="color: var(--brand-primary);">75</span>
+                    <span class="text-xs font-bold text-caption" data-i18n="calc_daily_unit">لتر / يومياً</span>
+                  </div>
+                  <div class="p-4 rounded-2xl" style="background-color: var(--bg-surface-elevated);">
+                    <span id="yearlyLiters" class="block text-3xl sm:text-4xl font-black" style="color: var(--brand-secondary);">27,375</span>
+                    <span class="text-xs font-bold text-caption" data-i18n="calc_yearly_unit">لتر / سنوياً</span>
+                  </div>
+                </div>
+
+                <!-- Visual Water Gauge Bar -->
+                <div class="space-y-2 text-start">
+                  <div class="flex justify-between text-xs font-bold text-caption">
+                    <span data-i18n="calc_impact_label">مؤشر الأثر البيئي</span>
+                    <span id="impactPercent">14%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full overflow-hidden" style="background-color: var(--border-subtle);">
+                    <div id="impactBar" class="h-full rounded-full transition-all duration-500"
+                         style="width: 14%; background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));"></div>
+                  </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-body leading-relaxed" data-i18n="calc_note">
+                  تخيل لو شارك مليون مواطن بنفس اختياراتك؛ سنوفر ملايين الأمتار المكعبة لدعم الزراعة ومياه الشرب!
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: DIVERSE WATER SOURCES & THEIR STRATEGIC IMPORTANCE
+         ====================================================================== -->
+    <section id="sources" class="py-16 sm:py-24 border-t" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl text-start mb-10 space-y-3">
+          <span class="inline-block px-3.5 py-1.5 rounded-full brand-badge text-xs font-extrabold" data-i18n="src_kicker">
+            المحور الثاني • تنوع الموارد المائية
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black heading-primary" data-i18n="src_title">
+            مصادر المياه المختلفة وأهميتها الاستراتيجية
+          </h2>
+          <p class="text-base sm:text-lg text-body leading-relaxed" data-i18n="src_desc">
+            تعمل وزارة الموارد المائية والري وفق منظومة متكاملة لتعظيم الاستفادة من كل مصدر مائي متاح وتنميته بأحدث الوسائل الهندسية.
+          </p>
+        </div>
+
+        <!-- Interactive Source Selector Tabs -->
+        <div role="tablist" aria-label="Water Sources" class="flex flex-wrap gap-2.5 sm:gap-3 mb-8" id="sourceTabs">
+          <button type="button" role="tab" aria-selected="true" data-source="nile" class="tab-pill px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer" data-i18n="src_tab_nile">
+            1. نهر النيل
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-source="groundwater" class="tab-pill px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer" data-i18n="src_tab_ground">
+            2. المياه الجوفية
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-source="rain" class="tab-pill px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer" data-i18n="src_tab_rain">
+            3. مياه الأمطار والسيول
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-source="desalination" class="tab-pill px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer" data-i18n="src_tab_desal">
+            4. تحلية مياه البحر
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-source="reuse" class="tab-pill px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer" data-i18n="src_tab_reuse">
+            5. إعادة استخدام المياه المعالجة
+          </button>
+        </div>
+
+        <!-- Dynamic Source Showcase Card -->
+        <div class="glass-card p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Source Details (7 Columns) -->
+            <div class="lg:col-span-7 text-start space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg brand-badge text-xs font-extrabold" id="sourceTag">
+                المصدر الرئيسي للمياه العذبة
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-black heading-primary" id="sourceHeading">
+                نهر النيل: شريان الحياة والتنمية
+              </h3>
+
+              <p class="text-base text-body leading-relaxed" id="sourceBody">
+                يمثل نهر النيل الركيزة الأساسية للموارد المائية في مصر، حيث يمد البلاد بنحو 55.5 مليار متر مكعب سنوياً تُستخدم في توفير مياه الشرب النقية، وري الأراضي الزراعية في الوادي والدلتا، وتوليد الطاقة النظيفة والملاحة النهرية.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                  <span class="block text-xs font-bold text-caption mb-1" data-i18n="src_importance_label">الأهمية الاستراتيجية</span>
+                  <p class="text-sm font-bold heading-primary" id="sourceImportance">
+                    تأمين الغذاء ومياه الشرب لأكثر من 100 مليون مواطن.
+                  </p>
+                </div>
+                <div class="p-4 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                  <span class="block text-xs font-bold text-caption mb-1" data-i18n="src_efforts_label">جهود الوزارة للحماية</span>
+                  <p class="text-sm font-bold heading-primary" id="sourceEfforts">
+                    المشروع القومي لتأهيل وتبطين الترع وإزالة التعديات.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vector Illustration Diagram for Selected Source (5 Columns) -->
+            <div class="lg:col-span-5">
+              <div class="studio-stage p-6 flex flex-col items-center justify-center min-h-[270px]">
+                <div class="caustic-layer"></div>
+                <div id="sourceVisualContainer" class="relative z-10 w-full flex justify-center">
+                  <!-- Populated dynamically with crisp Illustrator-grade SVG per water source -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: BRIEF GUIDE TO WATER TREATMENT (INTERACTIVE 5-STAGE PIPELINE)
+         ====================================================================== -->
+    <section id="treatment" class="py-16 sm:py-24 surface-section border-t" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl text-start mb-12 space-y-3">
+          <span class="inline-block px-3.5 py-1.5 rounded-full brand-badge text-xs font-extrabold" data-i18n="treat_kicker">
+            المحور الثالث • تكنولوجيا التنقية وإعادة الاستخدام
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black heading-primary" data-i18n="treat_title">
+            شرح وجيز عن مراحل معالجة المياه
+          </h2>
+          <p class="text-base sm:text-lg text-body leading-relaxed" data-i18n="treat_desc">
+            تمر المياه الخام أو مياه الصرف الزراعي بسلسلة هندسية دقيقة من المعالجة الفيزيائية والكيميائية والبيولوجية لضمان مطابقتها لأعلى معايير الجودة والأمان. اضغط على كل مرحلة للتعرف عليها:
+          </p>
+        </div>
+
+        <!-- 5 Interactive Treatment Stages -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8" id="treatmentSteps">
+          <!-- Step 1 -->
+          <button type="button" data-step="0" class="pipeline-step glass-card active-step p-5 text-start space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="step-num w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm"
+                    style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary)); color: var(--text-inverse);">01</span>
+              <span class="text-xs font-bold text-caption" data-i18n="step_tag_1">المرحلة الأولى</span>
+            </div>
+            <h3 class="text-base font-extrabold heading-primary" data-i18n="step_1_title">التجميع والترشيح الأولي</h3>
+            <p class="text-xs text-caption line-clamp-2" data-i18n="step_1_short">حجز الشوائب الكبيرة والعوالق عند المآخذ.</p>
+          </button>
+
+          <!-- Step 2 -->
+          <button type="button" data-step="1" class="pipeline-step glass-card p-5 text-start space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="step-num w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm"
+                    style="background-color: var(--brand-soft); color: var(--brand-primary);">02</span>
+              <span class="text-xs font-bold text-caption" data-i18n="step_tag_2">المرحلة الثانية</span>
+            </div>
+            <h3 class="text-base font-extrabold heading-primary" data-i18n="step_2_title">الترويب والتنديف</h3>
+            <p class="text-xs text-caption line-clamp-2" data-i18n="step_2_short">تجميع الجزيئات الدقيقة لتكوين ندف سهلة الفصل.</p>
+          </button>
+
+          <!-- Step 3 -->
+          <button type="button" data-step="2" class="pipeline-step glass-card p-5 text-start space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="step-num w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm"
+                    style="background-color: var(--brand-soft); color: var(--brand-primary);">03</span>
+              <span class="text-xs font-bold text-caption" data-i18n="step_tag_3">المرحلة الثالثة</span>
+            </div>
+            <h3 class="text-base font-extrabold heading-primary" data-i18n="step_3_title">الترسيب الهادئ</h3>
+            <p class="text-xs text-caption line-clamp-2" data-i18n="step_3_short">ترسيب العوالق في قاع الأحواض وفصل المياه الرائقة.</p>
+          </button>
+
+          <!-- Step 4 -->
+          <button type="button" data-step="3" class="pipeline-step glass-card p-5 text-start space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="step-num w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm"
+                    style="background-color: var(--brand-soft); color: var(--brand-primary);">04</span>
+              <span class="text-xs font-bold text-caption" data-i18n="step_tag_4">المرحلة الرابعة</span>
+            </div>
+            <h3 class="text-base font-extrabold heading-primary" data-i18n="step_4_title">الترشيح الدقيق</h3>
+            <p class="text-xs text-caption line-clamp-2" data-i18n="step_4_short">تمرير المياه عبر مرشحات رملية وكربونية متطورة.</p>
+          </button>
+
+          <!-- Step 5 -->
+          <button type="button" data-step="4" class="pipeline-step glass-card p-5 text-start space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="step-num w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm"
+                    style="background-color: var(--brand-soft); color: var(--brand-primary);">05</span>
+              <span class="text-xs font-bold text-caption" data-i18n="step_tag_5">المرحلة الخامسة</span>
+            </div>
+            <h3 class="text-base font-extrabold heading-primary" data-i18n="step_5_title">التعقيم وضمان الجودة</h3>
+            <p class="text-xs text-caption line-clamp-2" data-i18n="step_5_short">التطهير الكامل والفحص المخبري قبل التوزيع أو الري.</p>
+          </button>
+        </div>
+
+        <!-- Detailed Stage Explanation Card -->
+        <div class="glass-card p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="text-start space-y-2 max-w-3xl">
+            <span id="stageBadge" class="inline-block px-3 py-1 rounded-full brand-badge text-xs font-extrabold">
+              المرحلة 01 من 05
+            </span>
+            <h3 id="stageTitle" class="text-xl sm:text-2xl font-black heading-primary">
+              التجميع والترشيح الأولي (Screening & Intake)
+            </h3>
+            <p id="stageDescription" class="text-sm sm:text-base text-body leading-relaxed">
+              تبدأ الرحلة بسحب المياه عبر مآخذ مجهزة بمصافٍ ميكانيكية متدرجة تحجز المخلفات الصلبة والأعشاب والرمال الخشنة لحماية المضخات وتهيئة المياه للمراحل التالية بكفاءة عالية.
+            </p>
+          </div>
+          <div class="shrink-0 px-5 py-4 rounded-2xl border text-center w-full md:w-auto"
+               style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <span class="block text-xs font-bold text-caption" data-i18n="purity_label">نقاء ومطابقة المواصفات</span>
+            <span id="stagePurity" class="block text-2xl font-black mt-1" style="color: var(--brand-secondary);">65%</span>
+          </div>
+        </div>
+
+        <!-- Brief Note on Agricultural & Wastewater Reuse -->
+        <div class="mt-6 p-5 sm:p-6 rounded-2xl border flex items-start gap-4 text-start"
+             style="background-color: var(--bg-surface-elevated); border-color: var(--brand-border);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
+               style="background-color: var(--brand-soft); color: var(--brand-secondary);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-sm sm:text-base font-extrabold heading-primary" data-i18n="treat_reuse_note_title">
+              المعالجة الثلاثية وإعادة الاستخدام الآمن في الزراعة
+            </h4>
+            <p class="text-xs sm:text-sm text-body leading-relaxed" data-i18n="treat_reuse_note_desc">
+              بالإضافة إلى محطات مياه الشرب، تخضع مياه الصرف الزراعي لمعالجة بيولوجية وثلاثية متقدمة لإزالة الأملاح والملوثات، مما يتيح إعادة استخدامها بأمان تام في استصلاح الأراضي الصحراوية وري المحاصيل الاستراتيجية وفق أعلى المعايير البيئية.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: CAMPAIGN POSTER PREVIEW, ART DIRECTION SPECS & CITIZEN PLEDGE
+         ====================================================================== -->
+    <section id="art-direction" class="py-16 sm:py-24 border-t" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- Realistic Commercial Campaign Poster Showcase & Art Direction Specs -->
+        <div class="glass-card p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Art Direction Specifications (7 Columns) -->
+            <div class="lg:col-span-7 text-start space-y-4">
+              <span class="inline-block px-3.5 py-1.5 rounded-full brand-badge text-xs font-extrabold" data-i18n="specs_kicker">
+                ملصق الحملة الرسمي ومواصفات الهوية البصرية
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black heading-primary" data-i18n="specs_title">
+                تصميم إعلاني واقعي يجمع بين الدقة الهندسية والوضوح البصري
+              </h2>
+              <p class="text-sm sm:text-base text-body leading-relaxed" data-i18n="specs_desc">
+                تم تطوير الملصق الإعلاني والهوية البصرية للحملة وفق معايير الإخراج الإعلاني الاحترافي: إضاءة استوديو ناعمة، محاكاة انكسار الضوء داخل قطرات المياه (Caustics)، وأيقونات متجهة نظيفة، وتباين لوني مدروس للقراءة السلسة في الوضعين النهاري والليلي.
+              </p>
+
+              <div class="grid grid-cols-3 gap-3 pt-2 text-center">
+                <div class="p-3.5 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                  <span class="block text-xs sm:text-sm font-black" style="color: var(--brand-primary);">3D Caustics</span>
+                  <span class="text-[11px] text-caption" data-i18n="spec_1">إضاءة وانكسار مائي</span>
+                </div>
+                <div class="p-3.5 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                  <span class="block text-xs sm:text-sm font-black" style="color: var(--brand-secondary);">RTL / LTR</span>
+                  <span class="text-[11px] text-caption" data-i18n="spec_2">تخطيط منطقي ثنائي</span>
+                </div>
+                <div class="p-3.5 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                  <span class="block text-xs sm:text-sm font-black" style="color: var(--brand-gold);">WCAG AAA</span>
+                  <span class="text-[11px] text-caption" data-i18n="spec_3">تباين بصري مريح</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Realistic Commercial Poster Preview Card (5 Columns) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl p-6 relative overflow-hidden border shadow-2xl text-white"
+                   style="background: linear-gradient(155deg, #062846 0%, #006699 52%, #008b7c 100%); border-color: rgba(255,255,255,0.22);">
+                <!-- Subtle Studio Caustic Light Overlay -->
+                <div class="absolute -top-12 -end-12 w-48 h-48 rounded-full opacity-35 blur-2xl pointer-events-none"
+                     style="background: radial-gradient(circle, #7dd3fc, transparent 70%);"></div>
+
+                <div class="relative z-10 flex items-center justify-between border-b border-white/20 pb-3 mb-5">
+                  <span class="text-[11px] font-extrabold tracking-wider uppercase text-sky-200" data-i18n="poster_ministry">
+                    وزارة الموارد المائية والري
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-white/15 text-white">
+                    OFFICIAL POSTER • 2026
+                  </span>
+                </div>
+
+                <div class="relative z-10 text-start space-y-3 my-4">
+                  <p class="text-xs font-bold text-teal-200" data-i18n="poster_kicker">الحملة القومية لترشيد المياه</p>
+                  <h3 class="text-2xl sm:text-3xl font-black leading-snug text-white" data-i18n="poster_headline">
+                    كل نقطة ميه بتفرق.. حافظ عليها تلاقيها
+                  </h3>
+                  <p class="text-xs text-sky-100/90 leading-relaxed" data-i18n="poster_sub">
+                    من نهر النيل إلى محطات المعالجة الحديثة والري المتطور — معاً نصون شريان الحياة للأجيال القادمة.
+                  </p>
+                </div>
+
+                <div class="relative z-10 mt-6 pt-3 border-t border-white/20 flex items-center justify-between text-[11px] font-bold text-sky-100">
+                  <span data-i18n="poster_hashtag">#كل_نقطة_حياة</span>
+                  <span data-i18n="poster_hotline">الخط الساخن: 16824</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Citizen Campaign Pledge Box -->
+        <div id="pledge" class="studio-stage p-8 sm:p-12 text-center">
+          <div class="caustic-layer"></div>
+          <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+            <span class="inline-block px-4 py-1.5 rounded-full brand-badge text-xs font-extrabold" data-i18n="pledge_kicker">
+              كن جزءاً من الحل
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black heading-primary" data-i18n="pledge_title">
+              سجّل تعهدك الوطني بالحفاظ على المياه
+            </h2>
+            <p class="text-base text-body leading-relaxed" data-i18n="pledge_desc">
+              انضم إلى مئات الآلاف من المواطنين والمزارعين والطلاب الذين تعهدوا بترشيد استهلاك المياه وحماية نهر النيل من التلوث والهدر.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              <button id="pledgeBtn" type="button" class="btn-primary px-8 py-4 rounded-2xl text-base font-extrabold cursor-pointer flex items-center gap-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="pledgeBtnText" data-i18n="pledge_btn">أتعهد بترشيد استهلاك المياه</span>
+              </button>
+
+              <div class="px-6 py-3.5 rounded-2xl border font-extrabold text-sm"
+                   style="background-color: var(--bg-surface-elevated); border-color: var(--border-subtle);">
+                <span class="text-caption" data-i18n="pledge_count_label">عدد المتعهدين حتى الآن: </span>
+                <span id="pledgeCounter" style="color: var(--brand-primary);">148,920</span>
+              </div>
+            </div>
+
+            <!-- Accessible Live Feedback Message Box (No alert() used) -->
+            <div id="pledgeFeedback" role="status" aria-live="polite"
+                 class="hidden p-4 rounded-2xl text-sm font-bold border max-w-lg mx-auto"
+                 style="background-color: var(--brand-soft); border-color: var(--brand-primary); color: var(--brand-primary);">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       OFFICIAL CAMPAIGN FOOTER
+       ======================================================================== -->
+  <footer class="surface-section border-t py-12" style="border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b" style="border-color: var(--border-subtle);">
+        <div class="text-start space-y-1.5">
+          <p class="text-lg font-black heading-primary" data-i18n="footer_ministry">
+            وزارة الموارد المائية والري
+          </p>
+          <p class="text-sm text-caption" data-i18n="footer_slogan">
+            حملة «كل نقطة حياة.. احمِها لتدوم» — نحو إدارة مستدامة للموارد المائية
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs sm:text-sm font-bold text-body">
+          <a href="#conservation" class="hover:underline" data-i18n="nav_conservation">ترشيد الاستهلاك</a>
+          <a href="#sources" class="hover:underline" data-i18n="nav_sources">مصادر المياه</a>
+          <a href="#treatment" class="hover:underline" data-i18n="nav_treatment">معالجة المياه</a>
+          <a href="#pledge" class="hover:underline" data-i18n="nav_pledge">تعهد الحملة</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-caption">
+        <p data-i18n="footer_copyright">© 2026 وزارة الموارد المائية والري — جميع الحقوق محفوظة للحملة القومية للتوعية المائية.</p>
+        <p data-i18n="footer_hotline">الخط الساخن للتوعية والإبلاغ عن التعديات المائية: 16824</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       BILINGUAL (AR/EN) & THEME (LIGHT/DARK) ENGINE + INTERACTIVE LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. COMPLETE BILINGUAL DICTIONARY (ARABIC RTL + ENGLISH LTR)
+         ---------------------------------------------------------------------- */
+      const i18n = {
+        ar: {
+          page_title: "وزارة الموارد المائية والري | كل نقطة حياة.. احمِها لتدوم",
+          ministry_name: "وزارة الموارد المائية والري",
+          campaign_short: "حملة «كل نقطة حياة»",
+          nav_conservation: "ترشيد الاستهلاك",
+          nav_sources: "مصادر المياه",
+          nav_treatment: "معالجة المياه",
+          nav_specs: "ملصق الحملة",
+          nav_pledge: "تعهد الحملة",
+          theme_dark: "الوضع الليلي",
+          theme_light: "الوضع النهاري",
+          hero_kicker: "الحملة القومية للتوعية المائية — جمهورية مصر العربية",
+          hero_title: "كل نقطة حياة.. احمِها لتدوم",
+          hero_subtitle: "مبادرة وطنية من وزارة الموارد المائية والري لتعزيز ثقافة ترشيد الاستهلاك، واستكشاف تنوع مصادرنا المائية، والتعرف على أحدث تقنيات معالجة المياه وإعادة استخدامها لبناء مستقبل مائي مستدام للأجيال القادمة.",
+          cta_calculator: "احسب توفيرك اليومي للمياه",
+          cta_explore: "استكشف مصادر المياه",
+          stat_nile: "مليار م³ حصة نهر النيل سنوياً",
+          stat_reuse: "توسع في إعادة معالجة المياه",
+          stat_saving: "توفير بالري الحديث والترشيد",
+          render_badge: "رؤية الحملة البصرية • 2026",
+          render_tag: "نهر النيل والحقول المستدامة",
+          render_caption_title: "رسالة الحملة الرئيسية",
+          render_caption_body: "ترشيد اليوم.. هو أمان الغد لكل بيت وأرض زراعية",
+          cons_kicker: "المحور الأول • ثقافة الترشيد",
+          cons_title: "ترشيد الاستهلاك: خطوات بسيطة تصنع فارقاً وطنياً",
+          cons_desc: "يبدأ الحفاظ على الأمن المائي من سلوكنا اليومي في المنزل والحقل والشارع. جرّب الحاسبة التفاعلية أدناه لاكتشاف كمية المياه التي يمكنك توفيرها يومياً وسنوياً.",
+          cons_home_title: "في المنزل",
+          cons_home_desc: "تركيب القطع الموفرة للمياه على الصنابير، وإصلاح أي تسريب فوري، وغلق الصنبور أثناء غسل الأسنان أو الوضوء يوفر آلاف اللترات شهرياً.",
+          cons_home_stat: "توفير يصل إلى 40% من الاستهلاك المنزلي",
+          cons_agri_title: "في الزراعة والري",
+          cons_agri_desc: "التحول من الري بالغمر إلى نظم الري الحديث (التنقيط والرش) وتطهير المساقي وتبطين الترع يرفع كفاءة النقل ويزيد إنتاجية الفدان.",
+          cons_agri_stat: "كفاءة ري تتجاوز 85% بالري الحديث",
+          cons_pub_title: "في الصناعة والمجتمع",
+          cons_pub_desc: "تطبيق دوائر التبريد المغلقة في المصانع، ومنع إلقاء المخلفات في المجاري المائية، واستخدام الدلو بدلاً من الخرطوم يحمي جودة المياه ويمنع الهدر.",
+          cons_pub_stat: "تدوير حتى 70% من المياه الصناعية",
+          calc_title: "حاسبة التوفير المائي التفاعلية",
+          calc_subtitle: "اختر العادات الإيجابية التي تطبقها أو ستبدأ بتطبيقها اليوم:",
+          habit_1_title: "إصلاح صنبور متسرب",
+          habit_1_desc: "يوفر 45 لتراً يومياً",
+          habit_2_title: "غلق الصنبور أثناء التنظيف",
+          habit_2_desc: "يوفر 30 لتراً يومياً",
+          habit_3_title: "تقليل مدة الاستحمام دقيقتين",
+          habit_3_desc: "يوفر 60 لتراً يومياً",
+          habit_4_title: "استخدام الدلو بدل الخرطوم",
+          habit_4_desc: "يوفر 120 لتراً في المرة",
+          habit_5_title: "تركيب مهوّي (Aerators) للصنبور",
+          habit_5_desc: "يوفر 35 لتراً يومياً",
+          habit_6_title: "الري بالتنقيط للحدائق والمزارع",
+          habit_6_desc: "يوفر 250 لتراً يومياً",
+          calc_result_badge: "إجمالي مساهمتك في الحفاظ على المياه",
+          calc_daily_unit: "لتر / يومياً",
+          calc_yearly_unit: "لتر / سنوياً",
+          calc_impact_label: "مؤشر الأثر البيئي",
+          calc_note: "تخيل لو شارك مليون مواطن بنفس اختياراتك؛ سنوفر ملايين الأمتار المكعبة لدعم الزراعة ومياه الشرب!",
+          src_kicker: "المحور الثاني • تنوع الموارد المائية",
+          src_title: "مصادر المياه المختلفة وأهميتها الاستراتيجية",
+          src_desc: "تعمل وزارة الموارد المائية والري وفق منظومة متكاملة لتعظيم الاستفادة من كل مصدر مائي متاح وتنميته بأحدث الوسائل الهندسية.",
+          src_tab_nile: "1. نهر النيل",
+          src_tab_ground: "2. المياه الجوفية",
+          src_tab_rain: "3. مياه الأمطار والسيول",
+          src_tab_desal: "4. تحلية مياه البحر",
+          src_tab_reuse: "5. إعادة استخدام المياه المعالجة",
+          src_importance_label: "الأهمية الاستراتيجية",
+          src_efforts_label: "جهود الوزارة للحماية",
+          treat_kicker: "المحور الثالث • تكنولوجيا التنقية وإعادة الاستخدام",
+          treat_title: "شرح وجيز عن مراحل معالجة المياه",
+          treat_desc: "تمر المياه الخام أو مياه الصرف الزراعي بسلسلة هندسية دقيقة من المعالجة الفيزيائية والكيميائية والبيولوجية لضمان مطابقتها لأعلى معايير الجودة والأمان. اضغط على كل مرحلة للتعرف عليها:",
+          step_tag_1: "المرحلة الأولى",
+          step_1_title: "التجميع والترشيح الأولي",
+          step_1_short: "حجز الشوائب الكبيرة والعوالق عند المآخذ.",
+          step_tag_2: "المرحلة الثانية",
+          step_2_title: "الترويب والتنديف",
+          step_2_short: "تجميع الجزيئات الدقيقة لتكوين ندف سهلة الفصل.",
+          step_tag_3: "المرحلة الثالثة",
+          step_3_title: "الترسيب الهادئ",
+          step_3_short: "ترسيب العوالق في قاع الأحواض وفصل المياه الرائقة.",
+          step_tag_4: "المرحلة الرابعة",
+          step_4_title: "الترشيح الدقيق",
+          step_4_short: "تمرير المياه عبر مرشحات رملية وكربونية متطورة.",
+          step_tag_5: "المرحلة الخامسة",
+          step_5_title: "التعقيم وضمان الجودة",
+          step_5_short: "التطهير الكامل والفحص المخبري قبل التوزيع أو الري.",
+          purity_label: "نقاء ومطابقة المواصفات",
+          treat_reuse_note_title: "المعالجة الثلاثية وإعادة الاستخدام الآمن في الزراعة",
+          treat_reuse_note_desc: "بالإضافة إلى محطات مياه الشرب، تخضع مياه الصرف الزراعي لمعالجة بيولوجية وثلاثية متقدمة لإزالة الأملاح والملوثات، مما يتيح إعادة استخدامها بأمان تام في استصلاح الأراضي الصحراوية وري المحاصيل الاستراتيجية وفق أعلى المعايير البيئية.",
+          specs_kicker: "ملصق الحملة الرسمي ومواصفات الهوية البصرية",
+          specs_title: "تصميم إعلاني واقعي يجمع بين الدقة الهندسية والوضوح البصري",
+          specs_desc: "تم تطوير الملصق الإعلاني والهوية البصرية للحملة وفق معايير الإخراج الإعلاني الاحترافي: إضاءة استوديو ناعمة، محاكاة انكسار الضوء داخل قطرات المياه (Caustics)، وأيقونات متجهة نظيفة، وتباين لوني مدروس للقراءة السلسة في الوضعين النهاري والليلي.",
+          spec_1: "إضاءة وانكسار مائي",
+          spec_2: "تخطيط منطقي ثنائي",
+          spec_3: "تباين بصري مريح",
+          poster_ministry: "وزارة الموارد المائية والري",
+          poster_kicker: "الحملة القومية لترشيد المياه",
+          poster_headline: "كل نقطة ميه بتفرق.. حافظ عليها تلاقيها",
+          poster_sub: "من نهر النيل إلى محطات المعالجة الحديثة والري المتطور — معاً نصون شريان الحياة للأجيال القادمة.",
+          poster_hashtag: "#كل_نقطة_حياة",
+          poster_hotline: "الخط الساخن: 16824",
+          pledge_kicker: "كن جزءاً من الحل",
+          pledge_title: "سجّل تعهدك الوطني بالحفاظ على المياه",
+          pledge_desc: "انضم إلى مئات الآلاف من المواطنين والمزارعين والطلاب الذين تعهدوا بترشيد استهلاك المياه وحماية نهر النيل من التلوث والهدر.",
+          pledge_btn: "أتعهد بترشيد استهلاك المياه",
+          pledge_btn_done: "تم تسجيل تعهدك بنجاح",
+          pledge_count_label: "عدد المتعهدين حتى الآن: ",
+          pledge_thanks: "شكراً لك! تم تسجيل تعهدك ضمن سفراء ترشيد المياه في وزارة الموارد المائية والري.",
+          footer_ministry: "وزارة الموارد المائية والري",
+          footer_slogan: "حملة «كل نقطة حياة.. احمِها لتدوم» — نحو إدارة مستدامة للموارد المائية",
+          footer_copyright: "© 2026 وزارة الموارد المائية والري — جميع الحقوق محفوظة للحملة القومية للتوعية المائية.",
+          footer_hotline: "الخط الساخن للتوعية والإبلاغ عن التعديات المائية: 16824"
+        },
+        en: {
+          page_title: "Ministry of Water Resources and Irrigation | Every Drop is Life",
+          ministry_name: "Ministry of Water Resources & Irrigation",
+          campaign_short: "“Every Drop is Life” Campaign",
+          nav_conservation: "Conservation",
+          nav_sources: "Water Sources",
+          nav_treatment: "Water Treatment",
+          nav_specs: "Campaign Poster",
+          nav_pledge: "Campaign Pledge",
+          theme_dark: "Dark Mode",
+          theme_light: "Light Mode",
+          hero_kicker: "National Water Awareness Campaign — Arab Republic of Egypt",
+          hero_title: "Every Drop is Life.. Protect It to Last",
+          hero_subtitle: "A national initiative by the Ministry of Water Resources and Irrigation to champion daily water conservation, highlight our diverse water sources, and showcase advanced water treatment technologies for a sustainable future.",
+          cta_calculator: "Calculate Your Daily Savings",
+          cta_explore: "Explore Water Sources",
+          stat_nile: "Billion m³ Annual Nile Share",
+          stat_reuse: "Expansion in Treated Water Reuse",
+          stat_saving: "Saved via Modern Irrigation",
+          render_badge: "Campaign Key Visual • 2026",
+          render_tag: "The Nile & Sustainable Fields",
+          render_caption_title: "Core Campaign Message",
+          render_caption_body: "Conserving today secures tomorrow for every home and farm",
+          cons_kicker: "Pillar 01 • Culture of Conservation",
+          cons_title: "Water Conservation: Simple Habits, National Impact",
+          cons_desc: "Water security begins with everyday choices at home, on the farm, and in industry. Use the interactive calculator below to discover how much water you can save daily and annually.",
+          cons_home_title: "At Home",
+          cons_home_desc: "Installing water-saving faucet aerators, fixing leaks immediately, and turning off taps while brushing teeth saves thousands of liters monthly.",
+          cons_home_stat: "Up to 40% reduction in household usage",
+          cons_agri_title: "In Agriculture & Irrigation",
+          cons_agri_desc: "Transitioning from flood irrigation to modern drip and sprinkler systems, alongside canal lining, boosts conveyance efficiency and crop yields.",
+          cons_agri_stat: "Over 85% efficiency with modern irrigation",
+          cons_pub_title: "In Industry & Community",
+          cons_pub_desc: "Implementing closed-loop industrial cooling systems, preventing waterway pollution, and using a bucket instead of a hose protects water quality and prevents waste.",
+          cons_pub_stat: "Up to 70% industrial water recycling",
+          calc_title: "Interactive Water Savings Calculator",
+          calc_subtitle: "Select the positive water-saving habits you practice or commit to starting today:",
+          habit_1_title: "Fix a dripping faucet",
+          habit_1_desc: "Saves 45 liters/day",
+          habit_2_title: "Turn off tap while brushing",
+          habit_2_desc: "Saves 30 liters/day",
+          habit_3_title: "Shorten shower by 2 minutes",
+          habit_3_desc: "Saves 60 liters/day",
+          habit_4_title: "Use a bucket instead of a hose",
+          habit_4_desc: "Saves 120 liters/wash",
+          habit_5_title: "Install faucet aerators",
+          habit_5_desc: "Saves 35 liters/day",
+          habit_6_title: "Drip irrigation for gardens/farms",
+          habit_6_desc: "Saves 250 liters/day",
+          calc_result_badge: "Your Total Water Conservation Impact",
+          calc_daily_unit: "Liters / Day",
+          calc_yearly_unit: "Liters / Year",
+          calc_impact_label: "Environmental Impact Index",
+          calc_note: "Imagine if one million citizens adopted your choices—millions of cubic meters would be saved for drinking and agriculture!",
+          src_kicker: "Pillar 02 • Diverse Water Resources",
+          src_title: "Diverse Water Sources & Their Strategic Importance",
+          src_desc: "The Ministry of Water Resources and Irrigation operates an integrated strategy to maximize and safeguard every available conventional and non-conventional water resource.",
+          src_tab_nile: "1. The Nile River",
+          src_tab_ground: "2. Groundwater",
+          src_tab_rain: "3. Rain & Flash Floods",
+          src_tab_desal: "4. Seawater Desalination",
+          src_tab_reuse: "5. Treated Water Reuse",
+          src_importance_label: "Strategic Importance",
+          src_efforts_label: "Ministry Stewardship",
+          treat_kicker: "Pillar 03 • Purification & Reuse Technology",
+          treat_title: "Brief Guide to Water Treatment Stages",
+          treat_desc: "Raw and agricultural drainage water undergoes a precise sequence of physical, chemical, and biological treatment stages to meet strict safety and quality standards. Select any stage to inspect:",
+          step_tag_1: "Stage 01",
+          step_1_title: "Screening & Intake",
+          step_1_short: "Filtering large debris and floating solids at intakes.",
+          step_tag_2: "Stage 02",
+          step_2_title: "Coagulation & Flocculation",
+          step_2_short: "Binding fine particles into separable micro-flocs.",
+          step_tag_3: "Stage 03",
+          step_3_title: "Sedimentation",
+          step_3_short: "Settling suspended flocs in calm clarifier basins.",
+          step_tag_4: "Stage 04",
+          step_4_title: "Fine Filtration",
+          step_4_short: "Passing water through multi-layer sand & carbon filters.",
+          step_tag_5: "Stage 05",
+          step_5_title: "Disinfection & Quality Testing",
+          step_5_short: "Full pathogen neutralization and lab verification.",
+          purity_label: "Purity & Standards Compliance",
+          treat_reuse_note_title: "Triple-Stage Treatment & Safe Agricultural Reuse",
+          treat_reuse_note_desc: "Alongside potable water plants, agricultural drainage water undergoes advanced biological and triple-stage treatment to remove salts and pollutants, enabling safe reuse for desert land reclamation and strategic crop irrigation.",
+          specs_kicker: "Official Campaign Poster & Art Direction Specs",
+          specs_title: "Realistic Ad Design Combining Engineering Precision & Visual Clarity",
+          specs_desc: "Crafted with commercial visual standards: soft studio lighting, simulated water caustics and light refraction, crisp vector iconography, and high-contrast accessible typography across Light and Dark modes.",
+          spec_1: "Water Light Refraction",
+          spec_2: "Bilingual Logical Layout",
+          spec_3: "High-Contrast Legibility",
+          poster_ministry: "Ministry of Water Resources & Irrigation",
+          poster_kicker: "National Water Conservation Campaign",
+          poster_headline: "Every Drop Counts.. Protect It to Last",
+          poster_sub: "From the Nile River to modern treatment plants and smart irrigation — together we safeguard life for future generations.",
+          poster_hashtag: "#EveryDropIsLife",
+          poster_hotline: "Hotline: 16824",
+          pledge_kicker: "Be Part of the Solution",
+          pledge_title: "Sign Your National Water Conservation Pledge",
+          pledge_desc: "Join hundreds of thousands of citizens, farmers, and students committed to conserving water and protecting the Nile River from waste and pollution.",
+          pledge_btn: "I Pledge to Conserve Water",
+          pledge_btn_done: "Your Pledge is Recorded",
+          pledge_count_label: "Total Citizens Pledged: ",
+          pledge_thanks: "Thank you! Your pledge has been registered with the Ministry of Water Resources and Irrigation awareness campaign.",
+          footer_ministry: "Ministry of Water Resources and Irrigation",
+          footer_slogan: "“Every Drop is Life.. Protect It to Last” — Toward Sustainable Water Management",
+          footer_copyright: "© 2026 Ministry of Water Resources and Irrigation — All Rights Reserved.",
+          footer_hotline: "National Water Awareness & Encroachment Hotline: 16824"
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. WATER SOURCES DATA (BILINGUAL + VECTOR DIAGRAMS)
+         ---------------------------------------------------------------------- */
+      const sourcesData = {
+        nile: {
+          ar: {
+            tag: "المصدر الرئيسي للمياه العذبة (55.5 مليار م³)",
+            heading: "نهر النيل: شريان الحياة والتنمية",
+            body: "يمثل نهر النيل الركيزة الأساسية للموارد المائية في مصر، حيث يمد البلاد بنحو 55.5 مليار متر مكعب سنوياً تُستخدم في توفير مياه الشرب النقية، وري الأراضي الزراعية في الوادي والدلتا، وتوليد الطاقة النظيفة والملاحة النهرية.",
+            importance: "تأمين الغذاء ومياه الشرب لأكثر من 100 مليون مواطن.",
+            efforts: "المشروع القومي لتأهيل وتبطين الترع وإزالة التعديات."
+          },
+          en: {
+            tag: "Primary Freshwater Artery (55.5 Billion m³)",
+            heading: "The Nile River: Lifeline of Agriculture & Drinking Water",
+            body: "The Nile River is the cornerstone of Egypt's water resources, supplying 55.5 billion cubic meters annually for clean drinking water, irrigating fertile lands across the Valley and Delta, clean hydropower, and river transport.",
+            importance: "Securing food production and drinking water for over 100 million citizens.",
+            efforts: "National Canal Rehabilitation & Lining Project and strict waterway protection."
+          },
+          svg: `<svg viewBox="0 0 260 200" class="w-64 h-48">
+                  <rect x="20" y="20" width="220" height="160" rx="24" fill="var(--brand-soft)"/>
+                  <path d="M20 130 Q80 105 130 130 T240 125 L240 180 L20 180 Z" fill="var(--brand-secondary)" opacity="0.35"/>
+                  <path d="M125 25 C105 70 155 100 120 145 C108 160 125 175 132 180 L162 180 C152 162 138 152 150 135 C175 98 130 68 145 25 Z" fill="var(--brand-primary)"/>
+                  <circle cx="80" cy="75" r="14" fill="var(--brand-gold)" opacity="0.85"/>
+                </svg>`
+        },
+        groundwater: {
+          ar: {
+            tag: "مخزون استراتيجي غير متجدد ومتجدد",
+            heading: "المياه الجوفية: بوابة التنمية في الصحراء",
+            body: "تعتمد المشروعات التنموية في الواحات والصحراء الغربية وسيناء على الخزانات الجوفية العميقة مثل خزان الحجر الرملي النوبي، وتُدار وفق ضوابط علمية صارمة لمنع الاستنزاف وضمان الاستدامة.",
+            importance: "دعم المجتمعات العمرانية الجديدة واستصلاح الأراضي الصحراوية.",
+            efforts: "شبكة آبار مراقبة إلكترونية والتحكم في معدلات السحب الآمن."
+          },
+          en: {
+            tag: "Strategic Subsurface Aquifers",
+            heading: "Groundwater: Powering Desert Development",
+            body: "Development projects across the Western Desert oases and Sinai rely on deep aquifers such as the Nubian Sandstone Aquifer, managed under strict scientific extraction limits to prevent depletion.",
+            importance: "Enabling new desert communities and sustainable land reclamation.",
+            efforts: "Automated telemetry monitoring wells and solar-powered smart pumping."
+          },
+          svg: `<svg viewBox="0 0 260 200" class="w-64 h-48">
+                  <rect x="20" y="20" width="220" height="160" rx="24" fill="var(--brand-soft)"/>
+                  <rect x="35" y="65" width="190" height="30" rx="8" fill="var(--brand-gold)" opacity="0.35"/>
+                  <rect x="35" y="102" width="190" height="26" rx="8" fill="var(--brand-secondary)" opacity="0.30"/>
+                  <rect x="35" y="134" width="190" height="34" rx="10" fill="var(--brand-primary)" opacity="0.85"/>
+                  <rect x="124" y="34" width="12" height="122" rx="4" fill="var(--text-primary)"/>
+                  <path d="M112 34 L148 34 L130 18 Z" fill="var(--brand-secondary)"/>
+                </svg>`
+        },
+        rain: {
+          ar: {
+            tag: "حصاد الموارد الموسمية",
+            heading: "مياه الأمطار والسيول: تحويل المخاطر إلى موارد",
+            body: "تقوم الوزارة بإنشاء السدود والبحيرات الصناعية وخزانات التجميع في المحافظات الساحلية وسيناء والبحر الأحمر لحماية المنشآت من أخطار السيول وتغذية الخزانات الجوفية.",
+            importance: "توفير مياه عذبة للتجمعات البدوية والزراعات المطرية بالساحل الشمالي.",
+            efforts: "تنفيذ أكثر من 1600 منشأ للحماية من أخطار السيول وحصاد المياه."
+          },
+          en: {
+            tag: "Seasonal Harvesting Infrastructure",
+            heading: "Rainwater & Flash Flood Harvesting",
+            body: "The Ministry constructs retention dams, artificial lakes, and storage cisterns across Sinai, the Red Sea, and coastal governorates to protect infrastructure and recharge groundwater aquifers.",
+            importance: "Supplying freshwater for Bedouin communities and rain-fed coastal agriculture.",
+            efforts: "Over 1,600 flood protection and rainwater harvesting structures built nationwide."
+          },
+          svg: `<svg viewBox="0 0 260 200" class="w-64 h-48">
+                  <rect x="20" y="20" width="220" height="160" rx="24" fill="var(--brand-soft)"/>
+                  <path d="M85 68 A22 22 0 0 1 126 58 A26 26 0 0 1 174 68 A18 18 0 0 1 170 102 L88 102 A18 18 0 0 1 85 68 Z" fill="var(--brand-primary)" opacity="0.8"/>
+                  <line x1="102" y1="112" x2="96" y2="132" stroke="var(--brand-primary)" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="130" y1="112" x2="124" y2="132" stroke="var(--brand-primary)" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="158" y1="112" x2="152" y2="132" stroke="var(--brand-primary)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M45 168 L95 135 L165 135 L215 168 Z" fill="var(--brand-secondary)" opacity="0.65"/>
+                </svg>`
+        },
+        desalination: {
+          ar: {
+            tag: "تكنولوجيا المستقبل للمدن الساحلية",
+            heading: "تحلية مياه البحر: دعم المدن الساحلية والسياحية",
+            body: "تتوسع الدولة في إنشاء محطات تحلية مياه البحر باستخدام أغشية التناضح العكسي (RO) لتوفير مياه الشرب للمحافظات الساحلية وتخفيف الضغط على مياه نهر النيل.",
+            importance: "تلبية احتياجات التوسع العمراني والسياحي على البحرين المتوسط والأحمر.",
+            efforts: "التكامل مع الطاقة الشمسية وتوطين تكنولوجيا أغشية التحلية."
+          },
+          en: {
+            tag: "Coastal Water Security",
+            heading: "Seawater Desalination: Sustaining Coastal Cities",
+            body: "Using advanced Reverse Osmosis (RO) membrane technology, desalination plants supply coastal and tourist cities with potable water, relieving pressure on the Nile River.",
+            importance: "Meeting urban and tourism demand along the Mediterranean and Red Sea coasts.",
+            efforts: "Integrating solar energy and localizing membrane desalination technologies."
+          },
+          svg: `<svg viewBox="0 0 260 200" class="w-64 h-48">
+                  <rect x="20" y="20" width="220" height="160" rx="24" fill="var(--brand-soft)"/>
+                  <path d="M30 140 Q60 128 90 140 T150 140 T210 140 L230 140 L230 172 L30 172 Z" fill="var(--brand-primary)" opacity="0.85"/>
+                  <rect x="75" y="62" width="110" height="54" rx="12" fill="var(--bg-surface-elevated)" stroke="var(--brand-primary)" stroke-width="2.5"/>
+                  <circle cx="130" cy="89" r="14" fill="var(--brand-secondary)"/>
+                  <path d="M130 78 C130 78 122 87 122 92 A8 8 0 0 0 138 92 C138 87 130 78 130 78 Z" fill="var(--text-inverse)"/>
+                </svg>`
+        },
+        reuse: {
+          ar: {
+            tag: "تعظيم العائد من كل قطرة",
+            heading: "إعادة استخدام المياه المعالجة: ريادة عالمية",
+            body: "تُعد مصر من الدول الرائدة عالمياً في معالجة مياه الصرف الزراعي وإعادة استخدامها عبر محطات عملاقة مثل محطة بحر البقر والدلتا الجديدة لاستصلاح مئات الآلاف من الأفدنة.",
+            importance: "تحويل مياه الصرف إلى مورد متجدد يدعم الأمن الغذائي القومي.",
+            efforts: "إنشاء أكبر محطات المعالجة الثلاثية في العالم وفق المعايير الدولية."
+          },
+          en: {
+            tag: "Maximizing Every Drop",
+            heading: "Treated Agricultural Drainage Reuse",
+            body: "Egypt is a global leader in treating and reusing agricultural drainage water through mega-facilities like Bahr El-Baqar and New Delta plants to reclaim hundreds of thousands of feddans.",
+            importance: "Transforming drainage water into a reliable resource for national food security.",
+            efforts: "Operating world-record triple-treatment plants meeting strict international standards."
+          },
+          svg: `<svg viewBox="0 0 260 200" class="w-64 h-48">
+                  <rect x="20" y="20" width="220" height="160" rx="24" fill="var(--brand-soft)"/>
+                  <circle cx="130" cy="100" r="48" fill="none" stroke="var(--brand-secondary)" stroke-width="8" stroke-dasharray="68 24"/>
+                  <circle cx="130" cy="100" r="28" fill="var(--brand-primary)" opacity="0.9"/>
+                  <path d="M130 82 C130 82 118 96 118 104 A12 12 0 0 0 142 104 C142 96 130 82 130 82 Z" fill="var(--text-inverse)"/>
+                </svg>`
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         3. WATER TREATMENT PIPELINE DATA (5 STAGES BILINGUAL)
+         ---------------------------------------------------------------------- */
+      const treatmentData = [
+        {
+          purity: "65%",
+          ar: {
+            badge: "المرحلة 01 من 05",
+            title: "التجميع والترشيح الأولي (Screening & Intake)",
+            desc: "تبدأ الرحلة بسحب المياه عبر مآخذ مجهزة بمصافٍ ميكانيكية متدرجة تحجز المخلفات الصلبة والأعشاب والرمال الخشنة لحماية المضخات وتهيئة المياه للمراحل التالية بكفاءة عالية."
+          },
+          en: {
+            badge: "Stage 01 of 05",
+            title: "Screening & Intake",
+            desc: "Water enters through intake structures fitted with coarse and fine mechanical screens that remove floating debris, weeds, and grit to protect pumping equipment."
+          }
+        },
+        {
+          purity: "78%",
+          ar: {
+            badge: "المرحلة 02 من 05",
+            title: "الترويب والتنديف (Coagulation & Flocculation)",
+            desc: "تُضاف مواد مروّبة آمنة مع تقليب محسوب لتجميع الجزيئات الطينية والعضوية الدقيقة في كتل أكبر حجماً وأثقل وزناً تُعرف بالندف، تمهيداً لفصلها عن الماء."
+          },
+          en: {
+            badge: "Stage 02 of 05",
+            title: "Coagulation & Flocculation",
+            desc: "Safe coagulants are gently mixed into the water to bind microscopic suspended clay and organic particles into larger, heavier clumps called flocs."
+          }
+        },
+        {
+          purity: "88%",
+          ar: {
+            badge: "المرحلة 03 من 05",
+            title: "الترسيب الهادئ (Sedimentation)",
+            desc: "تنتقل المياه إلى أحواض ترسيب هادئة حيث تهبط الندف الثقيلة إلى القاع بفعل الجاذبية ليتم سحبها، بينما تطفو المياه الرائقة الصافية في الجزء العلوي متجهة للمرشحات."
+          },
+          en: {
+            badge: "Stage 03 of 05",
+            title: "Sedimentation",
+            desc: "Water flows slowly through clarifier basins, allowing heavy flocs to settle to the bottom by gravity while clear water moves onward from the top."
+          }
+        },
+        {
+          purity: "97%",
+          ar: {
+            badge: "المرحلة 04 من 05",
+            title: "الترشيح الدقيق (Multi-Media Filtration)",
+            desc: "تُمرر المياه الرائقة عبر طبقات متدرجة من الرمال السيليسية والحصى والكربون النشط لإزالة أدق الشوائب العالقة وتحسين اللون والطعم والرائحة."
+          },
+          en: {
+            badge: "Stage 04 of 05",
+            title: "Multi-Media Fine Filtration",
+            desc: "Clarified water passes through engineered layers of silica sand, gravel, and activated carbon to trap fine particulates and remove color or odor."
+          }
+        },
+        {
+          purity: "99.9%",
+          ar: {
+            badge: "المرحلة 05 من 05",
+            title: "التعقيم وضمان الجودة (Disinfection & Quality Testing)",
+            desc: "يتم تعقيم المياه بنسب دقيقة من الكلور أو الأوزون أو الأشعة فوق البنفسجية للقضاء التام على البكتيريا والفيروسات، مع إجراء تحاليل مخبرية دورية قبل الضخ للشبكات أو الري."
+          },
+          en: {
+            badge: "Stage 05 of 05",
+            title: "Disinfection & Quality Testing",
+            desc: "Measured disinfection using chlorine, ozone, or UV neutralizes pathogens, followed by continuous laboratory verification before safe network distribution or irrigation reuse."
+          }
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. APPLICATION STATE & SAFE STORAGE HELPERS
+         ---------------------------------------------------------------------- */
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // Ignore storage restrictions in sandboxed environments
+        }
+      }
+
+      const savedTheme = safeGetStorage("mwri_theme");
+      const systemPrefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      let currentTheme = savedTheme ? savedTheme : (systemPrefersDark ? "dark" : "light");
+
+      const savedLang = safeGetStorage("mwri_lang");
+      let currentLang = (savedLang === "en" || savedLang === "ar") ? savedLang : "ar";
+
+      let currentSourceKey = "nile";
+      let currentStepIndex = 0;
+      let hasPledged = safeGetStorage("mwri_pledged") === "true";
+      let pledgeCount = 148920 + (hasPledged ? 1 : 0);
+
+      /* ----------------------------------------------------------------------
+         5. RENDER & UPDATE CONTROLLERS
+         ---------------------------------------------------------------------- */
+      function applyTheme(theme) {
+        currentTheme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        safeSetStorage("mwri_theme", theme);
+
+        const iconSun = document.getElementById("iconSun");
+        const iconMoon = document.getElementById("iconMoon");
+        const themeLabel = document.getElementById("themeLabel");
+
+        if (theme === "dark") {
+          iconSun.classList.remove("hidden");
+          iconMoon.classList.add("hidden");
+          themeLabel.setAttribute("data-i18n", "theme_light");
+          themeLabel.textContent = i18n[currentLang].theme_light;
+        } else {
+          iconSun.classList.add("hidden");
+          iconMoon.classList.remove("hidden");
+          themeLabel.setAttribute("data-i18n", "theme_dark");
+          themeLabel.textContent = i18n[currentLang].theme_dark;
+        }
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dir = lang === "ar" ? "rtl" : "ltr";
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", dir);
+        safeSetStorage("mwri_lang", lang);
+
+        document.title = i18n[lang].page_title;
+        document.getElementById("langLabel").textContent = lang === "ar" ? "English" : "العربية";
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[lang][key]) {
+            el.textContent = i18n[lang][key];
+          }
+        });
+
+        applyTheme(currentTheme);
+        renderSource(currentSourceKey);
+        renderTreatmentStep(currentStepIndex);
+        updatePledgeUI();
+        recalculateSavings();
+      }
+
+      function renderSource(key) {
+        currentSourceKey = key;
+        const item = sourcesData[key];
+        if (!item) return;
+
+        const copy = item[currentLang];
+        document.getElementById("sourceTag").textContent = copy.tag;
+        document.getElementById("sourceHeading").textContent = copy.heading;
+        document.getElementById("sourceBody").textContent = copy.body;
+        document.getElementById("sourceImportance").textContent = copy.importance;
+        document.getElementById("sourceEfforts").textContent = copy.efforts;
+        document.getElementById("sourceVisualContainer").innerHTML = item.svg;
+
+        document.querySelectorAll("#sourceTabs [role='tab']").forEach((btn) => {
+          const isSelected = btn.getAttribute("data-source") === key;
+          btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+        });
+      }
+
+      function renderTreatmentStep(index) {
+        currentStepIndex = index;
+        const step = treatmentData[index];
+        if (!step) return;
+
+        const copy = step[currentLang];
+        document.getElementById("stageBadge").textContent = copy.badge;
+        document.getElementById("stageTitle").textContent = copy.title;
+        document.getElementById("stageDescription").textContent = copy.desc;
+        document.getElementById("stagePurity").textContent = step.purity;
+
+        document.querySelectorAll("#treatmentSteps .pipeline-step").forEach((btn, idx) => {
+          const badge = btn.querySelector(".step-num");
+          if (idx === index) {
+            btn.classList.add("active-step");
+            if (badge) {
+              badge.style.background = "linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))";
+              badge.style.color = "var(--text-inverse)";
+            }
+          } else {
+            btn.classList.remove("active-step");
+            if (badge) {
+              badge.style.background = "var(--brand-soft)";
+              badge.style.color = "var(--brand-primary)";
+            }
+          }
+        });
+      }
+
+      function recalculateSavings() {
+        let totalDaily = 0;
+        const maxPossible = 540; // Sum of all 6 habits (45+30+60+120+35+250)
+
+        document.querySelectorAll("#habitsContainer .habit-card").forEach((card) => {
+          const liters = parseInt(card.getAttribute("data-liters"), 10) || 0;
+          const check = card.querySelector(".habit-check");
+          if (card.classList.contains("active")) {
+            totalDaily += liters;
+            check.style.backgroundColor = "var(--brand-primary)";
+            check.style.color = "var(--text-inverse)";
+            check.style.borderColor = "transparent";
+          } else {
+            check.style.backgroundColor = "transparent";
+            check.style.color = "transparent";
+            check.style.borderColor = "var(--border-subtle)";
+          }
+        });
+
+        const totalYearly = totalDaily * 365;
+        const percent = Math.min(100, Math.round((totalDaily / maxPossible) * 100));
+
+        document.getElementById("dailyLiters").textContent = totalDaily.toLocaleString("en-US");
+        document.getElementById("yearlyLiters").textContent = totalYearly.toLocaleString("en-US");
+        document.getElementById("impactPercent").textContent = percent + "%";
+        document.getElementById("impactBar").style.width = percent + "%";
+      }
+
+      function updatePledgeUI() {
+        const counterEl = document.getElementById("pledgeCounter");
+        const btnTextEl = document.getElementById("pledgeBtnText");
+        const feedbackEl = document.getElementById("pledgeFeedback");
+
+        counterEl.textContent = pledgeCount.toLocaleString("en-US");
+        if (hasPledged) {
+          btnTextEl.textContent = i18n[currentLang].pledge_btn_done;
+          feedbackEl.textContent = i18n[currentLang].pledge_thanks;
+          feedbackEl.classList.remove("hidden");
+        } else {
+          btnTextEl.textContent = i18n[currentLang].pledge_btn;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. EVENT LISTENERS INITIALIZATION
+         ---------------------------------------------------------------------- */
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        applyTheme(currentTheme === "light" ? "dark" : "light");
+      });
+
+      document.getElementById("langToggle").addEventListener("click", function () {
+        applyLanguage(currentLang === "ar" ? "en" : "ar");
+      });
+
+      document.querySelectorAll("#habitsContainer .habit-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          card.classList.toggle("active");
+          recalculateSavings();
+        });
+      });
+
+      document.querySelectorAll("#sourceTabs [role='tab']").forEach((tab) => {
+        tab.addEventListener("click", function () {
+          renderSource(tab.getAttribute("data-source"));
+        });
+      });
+
+      document.querySelectorAll("#treatmentSteps .pipeline-step").forEach((stepBtn) => {
+        stepBtn.addEventListener("click", function () {
+          const idx = parseInt(stepBtn.getAttribute("data-step"), 10) || 0;
+          renderTreatmentStep(idx);
+        });
+      });
+
+      document.getElementById("pledgeBtn").addEventListener("click", function () {
+        if (!hasPledged) {
+          hasPledged = true;
+          pledgeCount += 1;
+          safeSetStorage("mwri_pledged", "true");
+        }
+        updatePledgeUI();
+      });
+
+      // Initialize UI on Load
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
